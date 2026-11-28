@@ -20,15 +20,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 拉取前端代码（develop 分支）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 安装 pnpm 包管理器
-        uses: pnpm/action-setup@v4 # 自动读取 package.json 的 packageManager 版本
+        uses: pnpm/action-setup@v5 # 自动读取 package.json 的 packageManager 版本
         with:
           version: 9 # ② 新增这两行（package.json 没有 packageManager 字段，不写会报错）
 
       - name: 安装 Node.js 22 并启用依赖缓存
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22 # ③ 原 20 → 22（你的 engines 要求 ^22.18，Vite 8 跑不了 20）
           cache: pnpm
@@ -42,7 +42,7 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }} # 来自仓库 Settings → Secrets 中设置的 VITE_API_URL
 
       - name: 上传构建产物供 Pages 部署
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist # Vite 构建产物目录
 
@@ -56,4 +56,4 @@ jobs:
     steps:
       - name: 发布站点到 GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
